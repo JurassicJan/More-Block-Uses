@@ -3,7 +3,7 @@ package net.heuterra;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -26,23 +26,27 @@ public final class ModBlocks {
 	private static final List<Variant> VARIANTS = List.of(
 		new Variant("hay_bale", Blocks.HAY_BLOCK),
 		new Variant("terracotta", Blocks.TERRACOTTA),
-		new Variant("white_terracotta", Blocks.WHITE_TERRACOTTA),
-		new Variant("orange_terracotta", Blocks.ORANGE_TERRACOTTA),
-		new Variant("magenta_terracotta", Blocks.MAGENTA_TERRACOTTA),
-		new Variant("light_blue_terracotta", Blocks.LIGHT_BLUE_TERRACOTTA),
-		new Variant("yellow_terracotta", Blocks.YELLOW_TERRACOTTA),
-		new Variant("lime_terracotta", Blocks.LIME_TERRACOTTA),
-		new Variant("pink_terracotta", Blocks.PINK_TERRACOTTA),
-		new Variant("gray_terracotta", Blocks.GRAY_TERRACOTTA),
-		new Variant("light_gray_terracotta", Blocks.LIGHT_GRAY_TERRACOTTA),
-		new Variant("cyan_terracotta", Blocks.CYAN_TERRACOTTA),
-		new Variant("purple_terracotta", Blocks.PURPLE_TERRACOTTA),
-		new Variant("blue_terracotta", Blocks.BLUE_TERRACOTTA),
-		new Variant("brown_terracotta", Blocks.BROWN_TERRACOTTA),
-		new Variant("green_terracotta", Blocks.GREEN_TERRACOTTA),
-		new Variant("red_terracotta", Blocks.RED_TERRACOTTA),
-		new Variant("black_terracotta", Blocks.BLACK_TERRACOTTA)
+		new Variant("white_terracotta", vanilla("white_terracotta")),
+		new Variant("orange_terracotta", vanilla("orange_terracotta")),
+		new Variant("magenta_terracotta", vanilla("magenta_terracotta")),
+		new Variant("light_blue_terracotta", vanilla("light_blue_terracotta")),
+		new Variant("yellow_terracotta", vanilla("yellow_terracotta")),
+		new Variant("lime_terracotta", vanilla("lime_terracotta")),
+		new Variant("pink_terracotta", vanilla("pink_terracotta")),
+		new Variant("gray_terracotta", vanilla("gray_terracotta")),
+		new Variant("light_gray_terracotta", vanilla("light_gray_terracotta")),
+		new Variant("cyan_terracotta", vanilla("cyan_terracotta")),
+		new Variant("purple_terracotta", vanilla("purple_terracotta")),
+		new Variant("blue_terracotta", vanilla("blue_terracotta")),
+		new Variant("brown_terracotta", vanilla("brown_terracotta")),
+		new Variant("green_terracotta", vanilla("green_terracotta")),
+		new Variant("red_terracotta", vanilla("red_terracotta")),
+		new Variant("black_terracotta", vanilla("black_terracotta"))
 	);
+
+	private static Block vanilla(String name) {
+		return BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(name));
+	}
 
 	private ModBlocks() {}
 
@@ -50,7 +54,7 @@ public final class ModBlocks {
 		for (Variant v : VARIANTS) {
 			registerPair(v);
 		}
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
 			for (Item item : BUILDING_ITEMS) {
 				entries.accept(item);
 			}
