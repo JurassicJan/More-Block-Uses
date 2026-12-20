@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "heuterra:block/hay_bale_slab"
+    },
+    "type=double": {
+      "model": "minecraft:block/hay_block"
+    },
+    "type=top": {
+      "model": "heuterra:block/hay_bale_slab_top"
+    }
+  }
+}

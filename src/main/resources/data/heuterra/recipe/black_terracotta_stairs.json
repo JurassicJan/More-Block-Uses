@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:black_terracotta"
+  },
+  "result": {
+    "id": "heuterra:black_terracotta_stairs",
+    "count": 4
+  }
+}

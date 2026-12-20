@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "heuterra:hay_bale_stairs",
+    "heuterra:terracotta_stairs",
+    "heuterra:white_terracotta_stairs",
+    "heuterra:orange_terracotta_stairs",
+    "heuterra:magenta_terracotta_stairs",
+    "heuterra:light_blue_terracotta_stairs",
+    "heuterra:yellow_terracotta_stairs",
+    "heuterra:lime_terracotta_stairs",
+    "heuterra:pink_terracotta_stairs",
+    "heuterra:gray_terracotta_stairs",
+    "heuterra:light_gray_terracotta_stairs",
+    "heuterra:cyan_terracotta_stairs",
+    "heuterra:purple_terracotta_stairs",
+    "heuterra:blue_terracotta_stairs",
+    "heuterra:brown_terracotta_stairs",
+    "heuterra:green_terracotta_stairs",
+    "heuterra:red_terracotta_stairs",
+    "heuterra:black_terracotta_stairs"
+  ]
+}

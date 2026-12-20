@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "heuterra",
+	"version": "${version}",
+	"name": "Hay & Terracotta Slabs and Stairs",
+	"description": "Adds slabs and stairs for hay bales and for terracotta in all 16 colors (plus plain terracotta).",
+	"authors": [],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.heuterra.HeuterraMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

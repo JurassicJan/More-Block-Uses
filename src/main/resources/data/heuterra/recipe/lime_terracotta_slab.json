@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:lime_terracotta"
+  },
+  "result": {
+    "id": "heuterra:lime_terracotta_slab",
+    "count": 6
+  }
+}

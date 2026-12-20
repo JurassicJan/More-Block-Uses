@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:lime_terracotta",
+  "result": {
+    "id": "heuterra:lime_terracotta_stairs",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "heuterra:hay_bale_slab",
+    "heuterra:terracotta_slab",
+    "heuterra:white_terracotta_slab",
+    "heuterra:orange_terracotta_slab",
+    "heuterra:magenta_terracotta_slab",
+    "heuterra:light_blue_terracotta_slab",
+    "heuterra:yellow_terracotta_slab",
+    "heuterra:lime_terracotta_slab",
+    "heuterra:pink_terracotta_slab",
+    "heuterra:gray_terracotta_slab",
+    "heuterra:light_gray_terracotta_slab",
+    "heuterra:cyan_terracotta_slab",
+    "heuterra:purple_terracotta_slab",
+    "heuterra:blue_terracotta_slab",
+    "heuterra:brown_terracotta_slab",
+    "heuterra:green_terracotta_slab",
+    "heuterra:red_terracotta_slab",
+    "heuterra:black_terracotta_slab"
+  ]
+}
