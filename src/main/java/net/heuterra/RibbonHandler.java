@@ -127,7 +127,7 @@ public final class RibbonHandler {
 		AABB b = shape.bounds();
 		double e = 0.002;
 		String cmd = String.format(Locale.ROOT,
-			"summon minecraft:block_display %d %d %d {Tags:[\"%s\"],block_state:{Name:\"%s:ribbon_band\"},"
+			"summon minecraft:block_display %d.0 %d.0 %d.0 {Tags:[\"%s\"],block_state:{Name:\"%s:ribbon_band\"},"
 				+ "transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],"
 				+ "translation:[%.4ff,%.4ff,%.4ff],scale:[%.4ff,%.4ff,%.4ff]}}",
 			pos.getX(), pos.getY(), pos.getZ(), TAG, HeuterraMod.MOD_ID,
@@ -136,6 +136,6 @@ public final class RibbonHandler {
 		var server = level.getServer();
 		server.getCommands().performPrefixedCommand(
 			server.createCommandSourceStack().withLevel(level).withSuppressedOutput(), cmd);
-		return true;
+		return findRibbon(level, pos) != null;
 	}
 }
