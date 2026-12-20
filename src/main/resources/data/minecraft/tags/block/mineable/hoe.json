@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "heuterra:hay_bale_slab",
-    "heuterra:hay_bale_stairs"
+    "heuterra:hay_bale_stairs",
+    "heuterra:bandless_hay_block"
   ]
 }

@@ -34,5 +34,8 @@
   "block.heuterra.red_terracotta_slab": "Rote Terrakotta-Stufe",
   "block.heuterra.red_terracotta_stairs": "Rote Terrakotta-Treppe",
   "block.heuterra.black_terracotta_slab": "Schwarze Terrakotta-Stufe",
-  "block.heuterra.black_terracotta_stairs": "Schwarze Terrakotta-Treppe"
+  "block.heuterra.black_terracotta_stairs": "Schwarze Terrakotta-Treppe",
+  "item.heuterra.red_ribbon": "Rotes Band",
+  "block.heuterra.bandless_hay_block": "Bandloser Heuballen",
+  "block.heuterra.ribbon_band": "Band"
 }

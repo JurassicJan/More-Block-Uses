@@ -21,6 +21,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 public final class ModBlocks {
 	private record Variant(String name, Block base) {}
 
+	public static Block BANDLESS_HAY_BLOCK;
+	public static Block RIBBON_BAND;
+
 	private static final List<Item> BUILDING_ITEMS = new ArrayList<>();
 
 	private static final List<Variant> VARIANTS = List.of(
@@ -51,6 +54,8 @@ public final class ModBlocks {
 	private ModBlocks() {}
 
 	public static void register() {
+		BANDLESS_HAY_BLOCK = registerBlock("bandless_hay_block", props -> new Block(props), Blocks.HAY_BLOCK);
+		RIBBON_BAND = registerHidden("ribbon_band");
 		for (Variant v : VARIANTS) {
 			registerPair(v);
 		}
@@ -66,6 +71,13 @@ public final class ModBlocks {
 			props -> new SlabBlock(props), v.base());
 		Block stairs = registerBlock(v.name() + "_stairs",
 			props -> new StairBlock(v.base().defaultBlockState(), props), v.base());
+	}
+
+	private static Block registerHidden(String name) {
+		Identifier id = Identifier.fromNamespaceAndPath(HeuterraMod.MOD_ID, name);
+		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
+		Block block = new Block(BlockBehaviour.Properties.of().noCollision().noOcclusion().setId(key));
+		return Registry.register(BuiltInRegistries.BLOCK, key, block);
 	}
 
 	private static Block registerBlock(String name, java.util.function.Function<BlockBehaviour.Properties, Block> factory, Block copyFrom) {

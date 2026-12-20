@@ -8,5 +8,7 @@ public class HeuterraMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.register();
+		ModItems.register();
+		RibbonHandler.register();
 	}
 }
