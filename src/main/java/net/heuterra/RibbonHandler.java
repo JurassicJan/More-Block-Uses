@@ -83,7 +83,7 @@ public final class RibbonHandler {
 				return;
 			}
 			for (ServerLevel sl : server.getAllLevels()) {
-				List<Display.BlockDisplay> ribbons = sl.getEntities(
+				List<? extends Display.BlockDisplay> ribbons = sl.getEntities(
 					EntityTypeTest.forClass(Display.BlockDisplay.class),
 					d -> d.getBlockState().is(ModBlocks.RIBBON_BAND));
 				for (Display.BlockDisplay d : ribbons) {
