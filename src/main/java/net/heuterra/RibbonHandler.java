@@ -1,22 +1,20 @@
 package net.heuterra;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Display;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -31,7 +29,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public final class RibbonHandler {
 	private static final String TAG = "heuterra_ribbon";
-	private static final Set<Display.BlockDisplay> TRACKED = Collections.newSetFromMap(new IdentityHashMap<>());
 
 	private RibbonHandler() {}
 
@@ -62,7 +59,7 @@ public final class RibbonHandler {
 					return InteractionResult.PASS;
 				}
 				level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0F, 1.0F);
-				stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+				stack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
 				return InteractionResult.SUCCESS;
 			}
 
@@ -71,7 +68,7 @@ public final class RibbonHandler {
 				return InteractionResult.SUCCESS;
 			}
 			if (addRibbon((ServerLevel) level, pos)) {
-				level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+				level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.6F, 1.6F);
 				if (!player.hasInfiniteMaterials()) {
 					stack.shrink(1);
 				}
@@ -80,39 +77,25 @@ public final class RibbonHandler {
 			return InteractionResult.FAIL;
 		});
 
-		ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> {
-			if (entity instanceof Display.BlockDisplay d && d.getTags().contains(TAG)) {
-				TRACKED.add(d);
-			}
-		});
-		ServerEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
-			if (entity instanceof Display.BlockDisplay d) {
-				TRACKED.remove(d);
-			}
-		});
-
 		// If the block under a ribbon disappears, drop the ribbon item and remove the entity.
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
-			if (server.getTickCount() % 20 != 0) {
+			if (server.getTickCount() % 40 != 0) {
 				return;
 			}
-			for (Display.BlockDisplay d : new ArrayList<>(TRACKED)) {
-				if (d.isRemoved()) {
-					TRACKED.remove(d);
-					continue;
-				}
-				if (!(d.level() instanceof ServerLevel sl)) {
-					continue;
-				}
-				BlockPos p = d.blockPosition();
-				if (!sl.isLoaded(p)) {
-					continue;
-				}
-				BlockState s = sl.getBlockState(p);
-				if (s.isAir() || s.getShape(sl, p).isEmpty()) {
-					Block.popResource(sl, p, new ItemStack(ModItems.RED_RIBBON, 1));
-					d.discard();
-					TRACKED.remove(d);
+			for (ServerLevel sl : server.getAllLevels()) {
+				List<Display.BlockDisplay> ribbons = sl.getEntities(
+					EntityTypeTest.forClass(Display.BlockDisplay.class),
+					d -> d.getBlockState().is(ModBlocks.RIBBON_BAND));
+				for (Display.BlockDisplay d : ribbons) {
+					BlockPos p = d.blockPosition();
+					if (!sl.isLoaded(p)) {
+						continue;
+					}
+					BlockState s = sl.getBlockState(p);
+					if (s.isAir() || s.getShape(sl, p).isEmpty()) {
+						Block.popResource(sl, p, new ItemStack(ModItems.RED_RIBBON, 1));
+						d.discard();
+					}
 				}
 			}
 		});
@@ -121,7 +104,7 @@ public final class RibbonHandler {
 	private static Display.BlockDisplay findRibbon(net.minecraft.world.level.Level level, BlockPos pos) {
 		List<Display.BlockDisplay> found = level.getEntitiesOfClass(Display.BlockDisplay.class,
 			new AABB(pos).inflate(0.5),
-			e -> e.getTags().contains(TAG) && e.blockPosition().equals(pos));
+			e -> e.getBlockState().is(ModBlocks.RIBBON_BAND) && e.blockPosition().equals(pos));
 		return found.isEmpty() ? null : found.get(0);
 	}
 
@@ -129,7 +112,6 @@ public final class RibbonHandler {
 		Display.BlockDisplay d = findRibbon(level, pos);
 		if (d != null) {
 			d.discard();
-			TRACKED.remove(d);
 		}
 	}
 
