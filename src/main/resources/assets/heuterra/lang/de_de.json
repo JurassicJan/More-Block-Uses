@@ -37,5 +37,7 @@
   "block.heuterra.black_terracotta_stairs": "Schwarze Terrakotta-Treppe",
   "item.heuterra.red_ribbon": "Rotes Band",
   "block.heuterra.bandless_hay_block": "Bandloser Heuballen",
-  "block.heuterra.ribbon_band": "Band"
+  "block.heuterra.ribbon_band": "Band",
+  "entity.heuterra.hedgehog": "Igel",
+  "item.heuterra.hedgehog_spawn_egg": "Igel-Spawn-Ei"
 }

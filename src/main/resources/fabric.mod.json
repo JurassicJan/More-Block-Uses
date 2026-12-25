@@ -2,14 +2,17 @@
 	"schemaVersion": 1,
 	"id": "heuterra",
 	"version": "${version}",
-	"name": "Hay & Terracotta Slabs and Stairs",
-	"description": "Adds slabs and stairs for hay bales and for terracotta in all 16 colors (plus plain terracotta).",
+	"name": "Heuterra",
+	"description": "Hay bale and terracotta slabs and stairs, red ribbons and a tameable hedgehog.",
 	"authors": [],
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
 			"net.heuterra.HeuterraMod"
+		],
+		"client": [
+			"net.heuterra.client.HeuterraClient"
 		]
 	},
 	"depends": {

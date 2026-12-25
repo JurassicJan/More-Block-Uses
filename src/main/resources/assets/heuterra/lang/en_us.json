@@ -37,5 +37,7 @@
   "block.heuterra.black_terracotta_stairs": "Black Terracotta Stairs",
   "item.heuterra.red_ribbon": "Red Ribbon",
   "block.heuterra.bandless_hay_block": "Bandless Hay Bale",
-  "block.heuterra.ribbon_band": "Ribbon"
+  "block.heuterra.ribbon_band": "Ribbon",
+  "entity.heuterra.hedgehog": "Hedgehog",
+  "item.heuterra.hedgehog_spawn_egg": "Hedgehog Spawn Egg"
 }
