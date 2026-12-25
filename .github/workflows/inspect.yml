@@ -21,35 +21,37 @@ jobs:
       - name: Build once to fetch jars
         run: gradle build --no-daemon -q || true
       - name: Dump API
+        shell: bash {0}
         run: |
           CP=$(find ~/.gradle -name '*.jar' \( -path '*minecraft*' -o -path '*fabric-*' \) ! -name '*sources*' | tr '\n' ':')
-          echo "$CP" | tr ':' '\n' | head -60
           dump() { echo "=== $1"; javap -p -cp "$CP" "$1" 2>&1 | head -${2:-120}; }
-          echo "=== FABRIC CLASS LISTING"
-          for j in $(find ~/.gradle -name 'fabric-*.jar' ! -name '*sources*'); do unzip -Z1 $j 2>/dev/null | grep -E "\.class$" | grep -iE "EntityRenderer|ModelLayer|SpawnPlacement|EntityRenderers|FabricEntityType|EntityRendererRegistry|ClientModInitializer|BiomeSelectors" | sed "s|^|$(basename $j): |"; done | head -60
+          echo "=== FABRIC RENDERING API CLASSES"
+          for j in $(find ~/.gradle -name 'fabric-rendering-v1*.jar' ! -name '*sources*'); do unzip -Z1 $j | grep -E "/api/.*\.class$"; done
+          echo "=== FABRIC OBJECT BUILDER / ENTITY API CLASSES"
+          for j in $(find ~/.gradle -name 'fabric-*.jar' ! -name '*sources*'); do unzip -Z1 $j | grep -E "/api/.*(Spawn|EntityRender|EntityEvent|AttributeRegistry).*\.class$"; done | head -30
+          echo "=== BuiltInRegistries render"; javap -p -cp "$CP" net.minecraft.core.registries.BuiltInRegistries | grep -iE "RENDER|ENTITY_TYPE|ENTITY_DATA"
+          echo "=== Registries render"; javap -p -cp "$CP" net.minecraft.core.registries.Registries | grep -iE "RENDER"
           for c in \
-            net.minecraft.world.entity.Entity \
-            net.minecraft.world.entity.AgeableMob \
-            net.minecraft.client.model.Model \
-            net.minecraft.client.model.geom.builders.MeshDefinition \
-            net.minecraft.client.model.geom.builders.PartDefinition \
-            net.minecraft.client.model.geom.builders.CubeListBuilder \
-            net.minecraft.client.renderer.entity.state.EntityRenderState \
-            net.minecraft.client.renderer.entity.EntityRenderer \
-            net.minecraft.client.renderer.entity.LivingEntityRenderer \
-            net.minecraft.client.renderer.entity.EntityRenderers \
-            net.minecraft.client.model.geom.EntityModelSet \
-            net.minecraft.client.model.geom.LayerDefinitions \
-            net.minecraft.world.entity.SpawnPlacementTypes \
-            net.minecraft.world.entity.ai.goal.MeleeAttackGoal \
-            net.minecraft.world.entity.ai.goal.RandomStrollGoal \
-            net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal \
-            net.minecraft.world.entity.ai.navigation.PathNavigation \
-            net.minecraft.world.entity.ai.control.MoveControl \
-            net.minecraft.world.entity.ai.control.LookControl ; do
-            dump "$c" 400
+            net.minecraft.client.renderer.entity.EntityRendererProvider \
+            net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry \
+            net.fabricmc.fabric.api.biome.v1.BiomeSelectors \
+            net.minecraft.world.item.component.TypedEntityData \
+            net.minecraft.client.model.geom.PartPose \
+            net.minecraft.world.entity.OwnableEntity \
+            net.minecraft.world.damagesource.DamageSource ; do
+            dump "$c" 80
           done
-          echo "=== Item props spawnEgg"; javap -p -cp "$CP" 'net.minecraft.world.item.Item$Properties' | grep -iE "spawnEgg|egg"
-          echo "=== LivingEntity hurt"; javap -p -cp "$CP" net.minecraft.world.entity.LivingEntity | grep -iE "hurt|knockback|isDeadOrDying|getLastHurt|setLastHurt|getHealth|heal\(|playHurtSound|getHurtSound|getDeathSound|getSoundVolume|setSpeed|getMaxHeadXRot"
-          echo "=== Entity hurt"; javap -p -cp "$CP" net.minecraft.world.entity.Entity | grep -iE "hurtServer|isInvulnerableTo|setDeltaMovement|getDeltaMovement|isPushable|push\(|getBoundingBox|distanceToSqr|lookAt|hasImpulse|setYRot|setXRot|level\(\)|tickCount|getRandom|playSound|isAlliedTo|getType\(\)|blockPosition|isAlive|isRemoved"
-          echo "=== Mob extras"; javap -p -cp "$CP" net.minecraft.world.entity.Mob | grep -iE "lookControl|moveControl|getNavigation|navigation|setSpeed|getLookControl|isNoAi"
+          echo "=== Item props"; javap -p -cp "$CP" 'net.minecraft.world.item.Item$Properties' | grep -E "public" | cut -c1-200
+          echo "=== LivingEntity hurt"; javap -p -cp "$CP" net.minecraft.world.entity.LivingEntity | grep -iE "hurt|knockback|isDeadOrDying|getLastHurt|setLastHurt|getHealth|heal\(|getSoundVolume|setSpeed|getMaxHeadXRot|getMaxHealth" | cut -c1-220
+          echo "=== Entity methods"; javap -p -cp "$CP" net.minecraft.world.entity.Entity | grep -iE "hurtServer|isInvulnerableTo|setDeltaMovement|getDeltaMovement|isPushable|push\(|getBoundingBox|distanceToSqr|lookAt|hasImpulse|setYRot|setXRot|level\(\)|getRandom|playSound|isAlliedTo|getType\(\)|blockPosition|isAlive|isRemoved|setPose|getEyeY|getX\(|position\(\)" | cut -c1-220
+          echo "=== Mob extras"; javap -p -cp "$CP" net.minecraft.world.entity.Mob | grep -iE "Control|getNavigation|setSpeed|isNoAi|setYBodyRot|setYHeadRot" | cut -c1-220
+          echo "=== PathfinderMob/LivingEntity misc"; javap -p -cp "$CP" net.minecraft.world.entity.PathfinderMob | grep -E "public|protected" | cut -c1-200
+          echo "=== Level"; javap -p -cp "$CP" net.minecraft.world.level.Level | grep -iE "getEntitiesOfClass|getEntities\(|broadcastEntityEvent|isClientSide" | cut -c1-240
+          echo "=== ServerLevel dmg"; javap -p -cp "$CP" net.minecraft.world.damagesource.DamageSources | grep -iE "mobAttack|playerAttack|generic\b" | cut -c1-200
+          echo "=== EntityTypeTest etc"; javap -p -cp "$CP" net.minecraft.world.entity.LivingEntity | grep -iE "getAttributeValue|getAttribute\(" | cut -c1-200
+          echo "=== MoveControl"; javap -p -cp "$CP" net.minecraft.world.entity.ai.control.MoveControl | grep public | cut -c1-200
+          echo "=== Heightmap"; javap -p -cp "$CP" 'net.minecraft.world.level.levelgen.Heightmap$Types' | grep -E "public static final" | cut -c1-200
+          echo "=== BiomeTags forest"; javap -p -cp "$CP" net.minecraft.tags.BiomeTags | grep -iE "FOREST|TAIGA" | cut -c1-200
+          echo "=== Items mushrooms"; javap -p -cp "$CP" net.minecraft.world.item.Items | grep -iE "MUSHROOM|FUNGUS|SHEARS" | cut -c1-200
+          echo "=== DataComponents"; javap -p -cp "$CP" net.minecraft.core.component.DataComponents | grep -iE "ENTITY_DATA" | cut -c1-200
+          echo "=== SoundEvents"; javap -p -cp "$CP" net.minecraft.sounds.SoundEvents | grep -iE "RABBIT_|FOX_AMBIENT|FOX_HURT|FOX_DEATH|FOX_EAT" | cut -c1-200
