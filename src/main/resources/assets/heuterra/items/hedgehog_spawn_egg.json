@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/template_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": 9136974
-      },
-      {
-        "type": "minecraft:constant",
-        "value": 3812894
-      }
-    ]
+    "model": "heuterra:item/hedgehog_spawn_egg"
   }
 }
