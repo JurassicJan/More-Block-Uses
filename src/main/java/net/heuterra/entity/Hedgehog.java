@@ -147,8 +147,8 @@ public class Hedgehog extends TamableAnimal {
 		this.rollSpinO = this.rollSpin;
 
 		boolean ball = state != STATE_NORMAL || isInSittingPose();
-		this.curl += Mth.clamp((ball ? 1.0F : 0.0F) - this.curl, -0.15F, 0.15F);
-		this.roll += Mth.clamp((state == STATE_ROLLING ? 1.0F : 0.0F) - this.roll, -0.25F, 0.25F);
+		this.curl += Math.clamp((ball ? 1.0F : 0.0F) - this.curl, -0.15F, 0.15F);
+		this.roll += Math.clamp((state == STATE_ROLLING ? 1.0F : 0.0F) - this.roll, -0.25F, 0.25F);
 		if (state == STATE_ROLLING) {
 			this.rollSpin += ROLL_SPIN_PER_TICK;
 		} else if (this.roll <= 0.0F) {
@@ -187,7 +187,7 @@ public class Hedgehog extends TamableAnimal {
 			return 0.0F;
 		}
 		float t = (TAME_ANIM_TICKS - (this.tameAnimTicks - partialTick)) / (float) TAME_ANIM_TICKS;
-		return Mth.clamp(t, 0.001F, 1.0F);
+		return Math.clamp(t, 0.001F, 1.0F);
 	}
 
 	// ---------------------------------------------------------------- taming
@@ -396,7 +396,7 @@ public class Hedgehog extends TamableAnimal {
 			double dist = flat.length();
 			this.dir = dist < 1.0E-3D ? Vec3.directionFromRotation(0.0F, this.hedgehog.getYRot()).multiply(1, 0, 1).normalize()
 				: flat.scale(1.0D / dist);
-			this.dashTicks = Mth.clamp((int) Math.ceil((dist + 2.5D) / SPEED), 6, 45);
+			this.dashTicks = Math.clamp((int) Math.ceil((dist + 2.5D) / SPEED), 6, 45);
 			this.phase = 1;
 			this.ticks = 0;
 			this.hedgehog.setState(STATE_ROLLING);

@@ -104,7 +104,7 @@ public class HedgehogModel extends EntityModel<HedgehogRenderState> {
 
 		float curl = state.curl;
 		float roll = state.roll;
-		float walk = Mth.clamp(state.walkAnimationSpeed * 2.0F, 0.0F, 1.0F) * (1.0F - curl);
+		float walk = Math.clamp(state.walkAnimationSpeed * 2.0F, 0.0F, 1.0F) * (1.0F - curl);
 		float phase = state.walkAnimationPos * 0.6662F;
 		float s = Mth.sin(phase);
 
