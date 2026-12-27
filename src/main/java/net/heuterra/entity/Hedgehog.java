@@ -4,17 +4,20 @@ import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.Set;
 
+import net.heuterra.ModEntities;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
@@ -240,14 +243,20 @@ public class Hedgehog extends TamableAnimal {
 		return result;
 	}
 
+	/** Tamed hedgehogs can be bred with leaves (any leaf block). */
 	@Override
 	public boolean isFood(ItemStack stack) {
-		return false;
+		return isTame() && stack.is(ItemTags.LEAVES);
 	}
 
 	@Override
 	public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob partner) {
-		return null;
+		Hedgehog baby = ModEntities.HEDGEHOG.create(level, EntitySpawnReason.BREEDING);
+		if (baby != null && getOwnerReference() != null) {
+			baby.setOwnerReference(getOwnerReference());
+			baby.setTame(true, true);
+		}
+		return baby;
 	}
 
 	// ---------------------------------------------------------------- sounds
